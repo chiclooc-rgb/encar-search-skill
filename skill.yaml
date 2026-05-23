@@ -1,0 +1,40 @@
+name: encar-search
+description: |
+  엔카 중고차 검색기. 사용자가 자연어로 차량 조건을 말하면 엔카 웹 API로 매물을 수집하고
+  성능점검, 보험이력, 옵션, 가격표를 함께 검토해 추천 리스트를 만든다.
+
+triggers:
+  - 엔카 매물 찾아줘
+  - 중고차 꿀매물
+  - 보험이력 조회
+  - K5 하이브리드
+  - K5 DL3
+  - 쏘나타 센슈어스
+  - 투싼 스포티지
+
+steps:
+  - name: 모델명 확정
+    description: |
+      C:\Users\a\Desktop\작업파일(디자인, AI 등)\260412 엔카 중고차검색기 에서
+      encar_models.py 또는 encar_wizard.py의 fetch_models/fetch_trims로 엔카 API 모델명을 확정한다.
+
+  - name: 매물 수집
+    description: |
+      encar_search.get_all_cars(cfg)로 검색 결과를 모으고
+      encar_diagnosis.collect_car_details(cars, cfg)로 차량 상세, 성능점검, 보험이력을 붙인다.
+
+  - name: 보험이력 보강
+    description: |
+      보험이력 누락 차량은 동일 vehicleNo의 중복 carid 성공 결과로 보강한다.
+      그래도 보험_사고건수_총이 누락되면 추천 후보에서 제외한다.
+
+  - name: 평가 및 추천
+    description: |
+      렌트, 사업용, 전손, 침수, 도난, 골격 사고, 보험이력 미공개 차량은 제외하고
+      가격, 연식, 주행거리, 소유자 변경, 외판, 옵션 구성을 기준으로 3~5대만 추천한다.
+
+output_format: text
+tools:
+  - powershell
+  - python
+  - rg

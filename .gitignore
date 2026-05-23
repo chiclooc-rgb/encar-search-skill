@@ -1,0 +1,10 @@
+.env
+.env.*
+*token*
+*secret*
+__pycache__/
+*.pyc
+*.log
+*.tmp
+outputs/
+results/
